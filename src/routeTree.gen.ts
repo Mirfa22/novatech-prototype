@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChangeRequestRouteImport } from './routes/change-request'
+import { Route as ExecutiveRouteImport } from './routes/executive'
+import { Route as MeetingsRouteImport } from './routes/meetings'
+import { Route as ProposalRouteImport } from './routes/proposal'
+import { Route as RequestRouteImport } from './routes/request'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as SupplierRouteImport } from './routes/supplier'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChangeRequestRoute = ChangeRequestRouteImport.update({
+  id: '/change-request',
+  path: '/change-request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExecutiveRoute = ExecutiveRouteImport.update({
+  id: '/executive',
+  path: '/executive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeetingsRoute = MeetingsRouteImport.update({
+  id: '/meetings',
+  path: '/meetings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProposalRoute = ProposalRouteImport.update({
+  id: '/proposal',
+  path: '/proposal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequestRoute = RequestRouteImport.update({
+  id: '/request',
+  path: '/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupplierRoute = SupplierRouteImport.update({
+  id: '/supplier',
+  path: '/supplier',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/change-request': typeof ChangeRequestRoute
+  '/executive': typeof ExecutiveRoute
+  '/meetings': typeof MeetingsRoute
+  '/proposal': typeof ProposalRoute
+  '/request': typeof RequestRoute
+  '/resources': typeof ResourcesRoute
+  '/supplier': typeof SupplierRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/change-request': typeof ChangeRequestRoute
+  '/executive': typeof ExecutiveRoute
+  '/meetings': typeof MeetingsRoute
+  '/proposal': typeof ProposalRoute
+  '/request': typeof RequestRoute
+  '/resources': typeof ResourcesRoute
+  '/supplier': typeof SupplierRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/change-request': typeof ChangeRequestRoute
+  '/executive': typeof ExecutiveRoute
+  '/meetings': typeof MeetingsRoute
+  '/proposal': typeof ProposalRoute
+  '/request': typeof RequestRoute
+  '/resources': typeof ResourcesRoute
+  '/supplier': typeof SupplierRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/change-request'
+    | '/executive'
+    | '/meetings'
+    | '/proposal'
+    | '/request'
+    | '/resources'
+    | '/supplier'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/change-request'
+    | '/executive'
+    | '/meetings'
+    | '/proposal'
+    | '/request'
+    | '/resources'
+    | '/supplier'
+  id:
+    | '__root__'
+    | '/'
+    | '/change-request'
+    | '/executive'
+    | '/meetings'
+    | '/proposal'
+    | '/request'
+    | '/resources'
+    | '/supplier'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChangeRequestRoute: typeof ChangeRequestRoute
+  ExecutiveRoute: typeof ExecutiveRoute
+  MeetingsRoute: typeof MeetingsRoute
+  ProposalRoute: typeof ProposalRoute
+  RequestRoute: typeof RequestRoute
+  ResourcesRoute: typeof ResourcesRoute
+  SupplierRoute: typeof SupplierRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/change-request': {
+      id: '/change-request'
+      path: '/change-request'
+      fullPath: '/change-request'
+      preLoaderRoute: typeof ChangeRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/executive': {
+      id: '/executive'
+      path: '/executive'
+      fullPath: '/executive'
+      preLoaderRoute: typeof ExecutiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meetings': {
+      id: '/meetings'
+      path: '/meetings'
+      fullPath: '/meetings'
+      preLoaderRoute: typeof MeetingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proposal': {
+      id: '/proposal'
+      path: '/proposal'
+      fullPath: '/proposal'
+      preLoaderRoute: typeof ProposalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/request': {
+      id: '/request'
+      path: '/request'
+      fullPath: '/request'
+      preLoaderRoute: typeof RequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supplier': {
+      id: '/supplier'
+      path: '/supplier'
+      fullPath: '/supplier'
+      preLoaderRoute: typeof SupplierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChangeRequestRoute: ChangeRequestRoute,
+  ExecutiveRoute: ExecutiveRoute,
+  MeetingsRoute: MeetingsRoute,
+  ProposalRoute: ProposalRoute,
+  RequestRoute: RequestRoute,
+  ResourcesRoute: ResourcesRoute,
+  SupplierRoute: SupplierRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
