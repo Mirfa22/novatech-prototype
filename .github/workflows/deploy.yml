@@ -16,7 +16,12 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build -- --base=/novatech-prototype/
-      - run: mkdir -p _site && cp -r dist/* _site/ 2>/dev/null || cp -r build/* _site/
+      - run: |
+          OUT_DIR=$(find . -maxdepth 2 -name "index.html" -not -path "./index.html" -not -path "./node_modules/*" -exec dirname {} \; | head -n 1)
+          echo "Detected build folder: ${OUT_DIR:-.}"
+          mkdir -p _site
+          cp -r "${OUT_DIR:-.}"/* _site/ 2>/dev/null || true
+          rm -rf _site/node_modules _site/.git _site/_site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
