@@ -15,8 +15,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npx vite build --base=/novatech-prototype/ --outDir=dist
+      - run: npx vite build --base=./ --outDir=gh-dist
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: gh-dist
       - uses: actions/deploy-pages@v4
