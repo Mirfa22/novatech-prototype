@@ -15,8 +15,9 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npx vite build --base=/novatech-prototype/
+      - run: npm run build -- --base=/novatech-prototype/
+      - run: mkdir -p _site && cp -r dist/* _site/ 2>/dev/null || cp -r build/* _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
       - uses: actions/deploy-pages@v4
